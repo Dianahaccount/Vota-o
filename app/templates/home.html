@@ -1,0 +1,297 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEIS Votações - Escolha da Logomarca</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2a3142 0%, #3b4a63 50%, #4d6285 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .header .logo i {
+            font-size: 60px;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #ddd;
+        }
+
+        /* Status de votação */
+        .voting-status {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 600px;
+            font-size: 1rem;
+        }
+
+        .status-voted {
+            background: rgba(50, 205, 50, 0.15);
+            border: 1px solid #32cd32;
+            color: #b8f5b8;
+        }
+
+        .status-not-voted {
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid #ffd700;
+            color: #ffe57a;
+        }
+
+        /* Grid das logomarcas */
+        .voting-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .logomarcas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        /* Card da logomarca */
+        .logomarca-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logomarca-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-header h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .image-container {
+            width: 100%;
+            max-height: 200px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .logomarca-image {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            border: 2px solid #444;
+        }
+
+        /* Informações de votos */
+        .votes-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #ddd;
+        }
+
+        .votes-count {
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        /* Botão de votar */
+        .vote-button {
+            background: #ffd700;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .vote-button:hover {
+            background: #ffcc00;
+            transform: scale(1.05);
+        }
+
+        /* Mensagem de já votou */
+        .voted-message {
+            background: rgba(50, 205, 50, 0.15);
+            border: 1px solid #32cd32;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #90ee90;
+        }
+
+        /* Ícones decorativos */
+        .sport-elements,
+        .sport-ball,
+        .trophy-element {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.15;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .sport-elements {
+            top: 10%;
+            left: 5%;
+            color: #ffd700;
+        }
+
+        .sport-ball {
+            bottom: 15%;
+            right: 10%;
+            color: #32cd32;
+        }
+
+        .trophy-element {
+            top: 20%;
+            right: 8%;
+            color: #ff4500;
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Elementos decorativos -->
+    <div class="sport-elements">
+        <i class="fas fa-basketball-ball"></i>
+    </div>
+
+    <div class="sport-ball">
+        <i class="fas fa-futbol"></i>
+    </div>
+
+    <div class="trophy-element">
+        <i class="fas fa-trophy"></i>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-vote-yea"></i>
+        </div>
+        <h1>JEIS Votações</h1>
+        <p class="subtitle">Escolha a melhor logomarca para representar nossos jogos</p>
+    </div>
+
+    <!-- Status da Votação -->
+    {% if request.user.status_voto %}
+    <div class="voting-status status-voted">
+        <h3><i class="fas fa-check-circle"></i> Obrigado por votar!</h3>
+        <p>Seu voto já foi registrado.</p>
+    </div>
+    {% else %}
+    <div class="voting-status status-not-voted">
+        <h3><i class="fas fa-exclamation-circle"></i> Sua participação é importante!</h3>
+        <p>Você ainda não votou. Escolha sua logomarca favorita abaixo.</p>
+    </div>
+    {% endif %}
+
+    <!-- Container principal -->
+    <div class="voting-container">
+        <div class="logomarcas-grid">
+            {% for i in logomarcas %}
+            <div class="logomarca-card">
+                <div class="card-header">
+                    <h2>{{ i.descricao }}</h2>
+                </div>
+
+                <div class="image-container">
+                    <img src="{{ i.imagem.url }}" alt="{{ i.descricao }}" class="logomarca-image">
+                </div>
+
+                <div class="votes-info">
+                    <i class="fas fa-chart-bar" style="color: #7E8C54;"></i>
+                    <span class="votes-count">{{ i.votos }}</span>
+                    <span class="votes-label">Votos</span>
+                </div>
+
+                {% if not request.user.status_voto %}
+                <form method="POST" action="{% url 'votar_logomarca' i.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="vote-button">
+                        <i class="fas fa-thumbs-up"></i>
+                        Votar nesta logomarca
+                    </button>
+                </form>
+                {% else %}
+                <div class="voted-message">
+                    <i class="fas fa-check-circle"></i>
+                    Você já votou!
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+
+</html>

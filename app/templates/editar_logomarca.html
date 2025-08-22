@@ -1,0 +1,81 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Logomarca - JEIS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <!-- Navegação -->
+    <nav>
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <img src="{% static 'sesi.png' %}" alt="Logo" style="height: 40px; margin-right: 10px;">
+            </a>
+            <ul class="nav">
+                <li><i class="fas fa-user"></i> <span style="color: #94a3b8;">Admin</span></li>
+                <li><a class="nav-link" href="{% url 'home' %}"><i class="fas fa-home"></i>Home</a></li>
+                <li><a class="nav-link" href="{% url 'sair' %}"><i class="fas fa-sign-out-alt"></i>Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Container Principal -->
+    <div class="main-container">
+        <!-- Editar Logomarca -->
+        <div class="management-card slide-up">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <div>
+                    <h2 class="card-title">Editar Logomarca</h2>
+                    <p class="card-subtitle">Modifique uma logomarca existente</p>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <form method="post" enctype="multipart/form-data" id="editarForm"
+                    action="{% url 'editar_logomarca' logomarca.id %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="descricao_edit" class="form-label">Descrição da Logomarca</label>
+                        <div class="input-container">
+                            <input type="text" class="form-control" name="descricao" id="descricao_edit"
+                                value="{{ logomarca.descricao }}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imagem_edit" class="form-label">Nova Imagem (opcional)</label>
+                        <div class="input-container">
+                            <input type="file" class="form-control" name="imagem" id="imagem_edit"
+                                accept=".jpg,.jpeg,.png">
+                        </div>
+                        <small style="color: #94a3b8; margin-top: 5px; display: block;">
+                            Deixe em branco para manter a imagem atual
+                        </small>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <img src="{{ logomarca.imagem.url }}" alt="Imagem atual" class="logomarca-image">
+                        <p style="color: #94a3b8; margin-top: 8px;">Imagem Atual</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-success" style="margin-top: 20px;">
+                        <i class="fas fa-check" style="margin-right: 8px;"></i>
+                        Salvar Alterações
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
